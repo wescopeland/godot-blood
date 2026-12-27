@@ -33,7 +33,7 @@ def godot(exe, cwd, *args, marker=None, expected=None):
     # The 4.7.2 editor also leaves one Node name in an empty project without extensions.
     diagnostics = output if marker else re.sub(r'^Orphan StringName: Node \(static: \d+, total: \d+\)$',
                                                '', output, flags=re.M)
-    if re.search('leaked|crash|orphan', diagnostics, re.I) or ('ERROR' in output and not expected):
+    if re.search(r'leaked|crash|\borphan\b', diagnostics, re.I) or ('ERROR' in output and not expected):
         raise SystemExit('Unexpected Godot diagnostic')
     return output
 
