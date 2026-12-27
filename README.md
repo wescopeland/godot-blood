@@ -151,8 +151,9 @@ Three identical workloads implemented in GDScript, Rust (`gdext`), and Blood (`g
 | Platform | Status | Notes |
 |---|---|---|
 | **Linux (`x86-64`)** | Supported | Developed, benchmarked, and oracle-verified |
-| **macOS (`arm64`)** | Untested | Expected to work once Blood toolchain target is tested |
-| **Windows / Android / iOS / Web** | Unsupported | Not yet targeted by Blood 0.0.23 |
+| **macOS (`arm64`)** | Experimental | Native demo and release export checks. Requires macOS 15 or later. |
+| **Windows (`x86-64`)** | Experimental | Native demo and release export checks. Blood's Windows compiler is experimental. |
+| **Android / iOS / Web** | Unsupported | No binding builds or tests |
 
 <details>
 <summary>Full conformance coverage breakdown (<code>conformance/</code>)</summary>
@@ -204,6 +205,16 @@ Start with the **[API Docs]** and **[Concepts & Guide]** (or **[Coming from gdex
 ```sh
 GODOT=/path/to/godot demo/run.sh
 ```
+
+With `blood` and `godot` on `PATH`, run `python demo/run.py` on any of the three
+desktop targets. On Windows, use the x64 Native Tools prompt with LLVM, `lld-link`
+and the Windows SDK installed. Set `GODOT` to the Godot console executable if
+`godot` is not on `PATH`. On macOS, use the executable inside the app bundle.
+
+Install the matching Godot export templates and add `--export` to test the
+release build. This runs the exported game outside the source tree and checks
+that a native scene node receives callbacks and a Blood method returns Unicode
+text. These demo checks do not run the Linux sandboxed conformance suites.
 
 <details>
 <summary>All build, benchmark, and conformance commands</summary>

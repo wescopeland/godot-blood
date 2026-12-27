@@ -7,3 +7,5 @@ reloadable = false
 [libraries]
 
 linux.x86_64 = "res://bin/libdemo.so"
+macos.arm64 = "res://bin/libdemo.dylib"
+windows.x86_64 = "res://bin/demo.dll"

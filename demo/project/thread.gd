@@ -1,19 +1,24 @@
 extends SceneTree
 
 var shared := BloodProbe.new()
+var rejected := false
 
 func work() -> int:
 	var total := 0
 	for i in 1000:
 		total += BloodProbe.new().add(i, 1)
 	print("thread greeting: ", BloodProbe.new().greet("thread"))
-	print("main thread object used from another thread returned ", shared.add(2, 3))
+	var result := shared.add(2, 3)
+	print("main thread object used from another thread returned ", result)
+	rejected = result == 0
 	return total
 
 func _init() -> void:
 	var thread := Thread.new()
 	thread.start(work)
 	var total: int = thread.wait_to_finish()
-	print("main thread object used from main thread returned ", shared.add(2, 3))
-	print("THREAD ", "PASS" if total == 500500 and shared.add(2, 3) == 5 else "FAIL")
-	quit()
+	var result := shared.add(2, 3)
+	print("main thread object used from main thread returned ", result)
+	var ok := total == 500500 and rejected and result == 5
+	print("THREAD ", "PASS" if ok else "FAIL")
+	quit(0 if ok else 1)
