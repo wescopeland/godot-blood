@@ -4,6 +4,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+
 enum {
 	EVENT_REGISTER = 0,
 	EVENT_CREATE = 1,
@@ -904,6 +909,12 @@ static void deinitialize(void *userdata, GDExtensionInitializationLevel level) {
 }
 
 uint8_t gb_start(uint64_t get_proc_address, uint64_t library_handle, uint64_t initialization) {
+#ifdef _WIN32
+	// Blood registers thread-exit callbacks that can run after Godot releases the DLL.
+	HMODULE module;
+	if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
+			(LPCWSTR)&library, &module)) return 0;
+#endif
 	if (!gb_interface_load((GDExtensionInterfaceGetProcAddress)get_proc_address)) return 0;
 	library = (GDExtensionClassLibraryPtr)library_handle;
 	GDExtensionInitialization *result = (GDExtensionInitialization *)initialization;

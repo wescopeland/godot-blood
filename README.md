@@ -189,6 +189,10 @@ Three identical workloads implemented in GDScript, Rust (`gdext`), and Blood (`g
 - **Freed manual handles:** Manually managed handles (`Node`, `Object`, etc.) do not check liveness on every call. Using a freed handle — including passing it to `godot.is_instance_valid` — can crash the game. Store `get_instance_id()` and check `godot.is_instance_id_valid(id)` or re-acquire with `Object.from_instance_id(id)`.
 - **Traps:** After a Blood trap inside a callback, that object becomes unusable and live Godot values in the trapped frame leak; other objects continue working.
 - **Threads:** A Blood instance may only be used on the thread that created it.
+- **Windows DLL lifetime:** Blood registers cleanup callbacks for the lifetime of the process.
+  The binding keeps the DLL loaded until the process exits. Close the editor before replacing the DLL.
+- **Mac exports:** The official universal Godot template includes an Intel executable.
+  The demo library supports Apple Silicon only. Godot warns about the missing Intel library during export.
 - **Editor execution:** Blood classes register as runtime classes (no `#[class(tool)]` mode yet).
 - **Virtual callbacks:** Prefer generated `godot.<Class>.on_<virtual>` helpers over raw `class.virtual0..10`, which are not hash-checked.
 - **Not built yet:** Bitfield flag registration, dynamic `_get`/`_set`/`_get_property_list` property hooks, typed signal emitters, and hot reload.
